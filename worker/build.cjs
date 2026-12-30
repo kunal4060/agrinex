@@ -22,6 +22,7 @@ const plugin = {
           : { path: alias[args.path] };
       }
       if (/lib\/store$/.test(args.path)) return { path: path.join(here, 'src/store-d1.js') };
+      if (/lib\/payments$/.test(args.path)) return { path: path.join(here, 'src/payments-adapter.js') };
       return null;
     });
   }

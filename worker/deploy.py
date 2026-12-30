@@ -50,10 +50,20 @@ run_worker_first = true
 binding = "KV"
 id = "{kv_id}"
 
+
+[[durable_objects.bindings]]
+name = "DB_DO"
+class_name = "AgriNexDB"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AgriNexDB"]
+
 [vars]
 NODE_ENV = "production"
 SEED_DEMO = "1"
-ALLOW_DEMO_PAYMENT = "1"
+ALLOW_DEMO_PAYMENT = "0"
+AGRINEX_UPI_ID = "7083759103@fam"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 '''
 open(os.path.join(HERE, "wrangler.toml"), "w").write(toml)
