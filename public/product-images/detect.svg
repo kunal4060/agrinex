@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#eef7ee"/><stop offset="1" stop-color="#d8ead9"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<ellipse cx="300" cy="505" rx="150" ry="28" fill="#b7c8b8" opacity=".45"/>
+<rect x="155" y="90" width="290" height="380" rx="28" fill="#f8f8f8" stroke="#294d31" stroke-width="5"/>
+<rect x="175" y="135" width="250" height="70" rx="10" fill="#2f6b3a"/>
+<text x="300" y="180" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="white">DETECT</text>
+<text x="300" y="245" text-anchor="middle" font-family="Arial" font-size="20" fill="#294d31">Advance Pesticides</text>
+<text x="300" y="300" text-anchor="middle" font-family="Arial" font-size="18" fill="#333">Fungicide</text>
+<circle cx="300" cy="360" r="48" fill="#dfeedd" stroke="#6d9b70" stroke-width="3"/>
+<text x="300" y="370" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#315a36">AGRI</text>
+<text x="300" y="415" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#222">250 ml</text>
+<text x="300" y="455" text-anchor="middle" font-family="Arial" font-size="14" fill="#555">PRODUCT PACK</text>
+</svg>

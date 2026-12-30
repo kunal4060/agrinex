@@ -1,0 +1,19 @@
+name = "agrinex"
+main = "dist/worker.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "../AgriNex/public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[kv_namespaces]]
+binding = "KV"
+id = "56b5b3973b6a4a1b887a35c45913a1a3"
+
+[vars]
+NODE_ENV = "production"
+SEED_DEMO = "1"
+ALLOW_DEMO_PAYMENT = "1"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
