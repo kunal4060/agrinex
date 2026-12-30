@@ -63,7 +63,7 @@ new_sqlite_classes = ["AgriNexDB"]
 NODE_ENV = "production"
 SEED_DEMO = "1"
 ALLOW_DEMO_PAYMENT = "0"
-AGRINEX_UPI_ID = "7083759103@fam"
+AGRINEX_UPI_ID = "9422403885@fam"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 '''
 open(os.path.join(HERE, "wrangler.toml"), "w").write(toml)

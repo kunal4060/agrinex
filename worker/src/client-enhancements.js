@@ -3,7 +3,7 @@
 export const CLIENT_JS = String.raw`
 (function () {
   'use strict';
-  var UPI_ID = '7083759103@fam';
+  var UPI_ID = '9422403885@fam';
   function read(key, fallback) {
     try {
       var value = localStorage.getItem('agrinex_' + key);
