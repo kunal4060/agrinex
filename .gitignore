@@ -1,8 +1,0 @@
-node_modules/
-.env
-data/local-db.json
-data/local-db.json.bak
-data/.jwt-secret
-public/uploads/
-*.corrupt-*
-legacy/
