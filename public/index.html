@@ -1,38 +1,46 @@
 <!doctype html>
-<html lang="mr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b5d2e">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="AgriNex — जवळच्या दुकानातून शेती साहित्य, घरपोच डिलिव्हरी, बाजारभाव, हवामान, मजूर आणि AI शेतकरी मित्र.">
-<title>AgriNex — शेतकऱ्यांसाठी</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
-<link rel="stylesheet" href="app.css">
-</head>
-<body>
-<div id="langPicker" class="lang-picker hidden" role="dialog" aria-label="Language">
-  <div class="lang-card">
-    <div class="logo-big">🌱 Agri<span>Nex</span></div>
-    <p class="lang-sub">तुमची भाषा निवडा · अपनी भाषा चुनें · Choose your language</p>
-    <button class="lang-btn" data-lang="mr">मराठी <small>Marathi</small></button>
-    <button class="lang-btn" data-lang="hi">हिन्दी <small>Hindi</small></button>
-    <button class="lang-btn" data-lang="en">English <small>English</small></button>
-  </div>
-</div>
-<header class="topbar">
-  <a class="logo" href="#/home">🌱 Agri<span>Nex</span></a>
-  <div class="top-actions">
-    <button id="langPill" class="pill" type="button" aria-label="Language">मराठी</button>
-    <button id="authBtn" class="pill solid" type="button">Login</button>
-  </div>
-</header>
-<div id="announceBar" class="announce hidden"></div>
-<main id="app"></main>
-<div id="cartBar" class="cart-bar hidden"></div>
-<nav class="bottom-nav" id="bottomNav" aria-label="Main"></nav>
-<div id="toast" class="toast" role="status"></div>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
-</body>
+<html lang="en" data-mode="server">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Shop for farm supplies near Nashik, check mandi prices and weather, and find workers and farmer schemes in English, Marathi or Hindi."
+    />
+    <title>AgriNex · Farm supplies and services</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="i18n.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="market.js"></script>
+    <script defer src="services.js"></script>
+    <script defer src="account.js"></script>
+    <script defer src="dashboard.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap toolbar">
+        <a class="logo" aria-label="AgriNex" href="#/home"
+          ><img alt="" src="assets/mark.svg" width="42" height="42" /><span>Agri<span>Nex</span></span></a
+        >
+        <nav id="deskNav" class="nav" aria-label="Main"></nav>
+        <div class="actions">
+          <button type="button" id="langPill" aria-haspopup="dialog"></button>
+          <a id="basket" href="#/cart"></a>
+          <a id="authBtn" class="btn"></a>
+        </div>
+      </div>
+    </header>
+    <div id="announcement" class="wrap" hidden></div>
+    <main id="app" class="wrap" tabindex="-1"></main>
+    <a href="#/cart" id="cartBar" hidden></a>
+    <nav id="mobileNav" class="nav" aria-label="Main"></nav>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+    <noscript>AgriNex needs JavaScript. कृपया JavaScript सुरू करा.</noscript>
+  </body>
 </html>

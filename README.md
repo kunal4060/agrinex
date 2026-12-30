@@ -1,4 +1,8 @@
-# 🌱 AgriNex v2 — Farmer Marketplace (fresh build, 30 Dec 2026)
+# AgriNex · Farmer marketplace
+
+[Open the live preview](https://kunal4060.github.io/agrinex/) · [Design notes and reference links](REDESIGN.md)
+
+For the offline demo, extract the project and open `public/index.html`. For an independent static host, set the entry page's `data-mode` to `preview` and publish only `public/`. For the full app, keep `data-mode="server"` and follow the setup below.
 
 Farmers order seeds/fertilizer/pesticides from nearby approved shops, pay by
 **COD** or **UPI via FamApp Gateway**, delivery with OTP, labour hiring,
@@ -22,7 +26,7 @@ instead of faking them.
 ## Run the full app
 
 ```bash
-npm install
+npm ci
 npm start          # http://localhost:5000
 ```
 
@@ -78,6 +82,8 @@ Copy `.env.example` to `.env`. Keys needed for full features:
 
 ## Tests
 
+Run `node tests/ui.mjs` for the interface regression checks. The HTTP suite below needs a disposable database.
+
 ```bash
 AGRINEX_DB_FILE=/tmp/agrinex-test-db.json PORT=5000 node server.js   # terminal 1 (fresh DB file!)
 PORT=5000 npm test                                                   # terminal 2
@@ -96,7 +102,7 @@ lib/store.js     JSON store: atomic writes, backup, corruption-safe, money ledge
 lib/payments.js  Payment adapter: cod / demo / famapp (paise-integer)
 lib/ai.js        Gemini bot + guardrails + demo fallback
 lib/seed.js      Demo seed (labelled)
-public/          index.html, app.js, app.css, i18n.js (162 keys × EN/HI/MR)
+public/          interface scripts, local images, fonts, SVG icons and styles
 data/            farm-products.json (507 master catalogue), local-db.json (runtime)
 tests/e2e.mjs    End-to-end tests
 

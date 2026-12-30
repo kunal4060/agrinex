@@ -96,6 +96,7 @@ function haversineKm(a, b, c, d) {
 app.get('/api/health', (req, res) => res.json({ ok: true, service: 'AgriNex', version: 2 }));
 app.get('/api/config', (req, res) => res.json({
   paymentModes: payments.modes(),
+  demoAccounts: process.env.NODE_ENV !== 'production' && store.read().users.some(u=>u.demo),
   aiMode: process.env.GEMINI_API_KEY ? 'ai' : 'demo',
   deliveryCharge: 100, handlingCharge: 50,
   supportPhone: process.env.SUPPORT_PHONE || '',
@@ -250,7 +251,7 @@ app.get('/api/public/products', (req, res) => {
   if (q) rows = rows.filter(p => [p.name, p.brand, p.category, p.composition, p.crops].join(' ').toLowerCase().includes(q));
   const shopName = id => db.shops.find(s => s.id === id)?.name || '';
   res.json({
-    products: rows.slice(0, 200).map(p => ({ id:p.id, shopId:p.shopId, shopName: shopName(p.shopId), name:p.name, brand:p.brand, category:p.category, composition:p.composition, crops:p.crops, packSize:p.packSize, price:p.price, mrp:p.mrp, stock:p.stock, image:p.image, unit:p.unit })),
+    products: rows.slice(0, 200).map(p => ({ id:p.id, shopId:p.shopId, shopName: shopName(p.shopId), name:p.name, brand:p.brand, category:p.category, composition:p.composition, crops:p.crops, pack:p.pack, packSize:p.packSize, price:p.price, mrp:p.mrp, stock:p.stock, image:p.image, unit:p.unit })),
     categories: [...new Set(db.products.filter(p => approved.has(p.shopId)).map(p => p.category))]
   });
 });
